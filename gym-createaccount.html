@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Healthy Bite | Gym Create Account</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #050805;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* GYM BACKGROUND */
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+}
+
+.background img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: zoom 25s ease-in-out infinite alternate;
+}
+
+@keyframes zoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.08); }
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(0,0,0,.40),
+        rgba(0,0,0,.65),
+        rgba(0,0,0,.88)
+    );
+    z-index: -1;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 30px 7%;
+}
+
+/* LEFT CONTENT */
+
+.left-content {
+    position: absolute;
+    left: 6%;
+    bottom: 10%;
+    max-width: 390px;
+}
+
+.left-content h2 {
+    font-size: 38px;
+    color: #baff39;
+    text-shadow: 0 0 15px rgba(186,255,57,.5);
+}
+
+.left-content p {
+    color: #e1e8dc;
+    margin-top: 12px;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* RIGHT CONTENT */
+
+.right-content {
+    width: 100%;
+    max-width: 490px;
+}
+
+/* BRAND */
+
+.brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.brand-icon {
+    font-size: 50px;
+    color: #baff39;
+}
+
+.brand h1 {
+    font-size: 36px;
+}
+
+.brand h1 span {
+    color: #baff39;
+}
+
+.brand p {
+    text-align: center;
+    font-size: 16px;
+    margin-top: 4px;
+}
+
+/* REGISTRATION CARD */
+
+.account-card {
+    padding: 35px;
+    border: 2px solid #a8f522;
+    border-radius: 30px;
+    background: rgba(5,12,6,.82);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 0 35px rgba(186,255,57,.13);
+    animation: appear .8s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card-icon {
+    text-align: center;
+    font-size: 42px;
+    margin-bottom: 8px;
+}
+
+.account-card h2 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.account-card h2 span {
+    color: #baff39;
+}
+
+.subtitle {
+    text-align: center;
+    color: #d0d8cc;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+/* INPUTS */
+
+.input-group {
+    margin-bottom: 17px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 13px 15px;
+    border-radius: 12px;
+    border: 1px solid #8fcf24;
+    background: rgba(0,0,0,.65);
+    color: white;
+    outline: none;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+    border-color: #baff39;
+    box-shadow: 0 0 15px rgba(186,255,57,.2);
+}
+
+.input-group input::placeholder {
+    color: #b8b8b8;
+}
+
+.input-group select option {
+    background: #101810;
+    color: white;
+}
+
+/* TWO COLUMN FIELDS */
+
+.row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+/* PASSWORD */
+
+.password-wrap {
+    position: relative;
+}
+
+.password-wrap input {
+    padding-right: 65px;
+}
+
+.show-btn {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #baff39;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* TERMS */
+
+.terms {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 12px;
+    color: #d0d8cc;
+    margin: 20px 0;
+    line-height: 1.5;
+}
+
+.terms input {
+    margin-top: 3px;
+    accent-color: #baff39;
+}
+
+a {
+    color: #baff39;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* CREATE ACCOUNT BUTTON */
+
+.create-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(100deg,#a5f500,#c5ff3d);
+    color: black;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.create-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px rgba(186,255,57,.4);
+}
+
+/* BOTTOM LINKS */
+
+.signin {
+    text-align: center;
+    font-size: 14px;
+    margin-top: 22px;
+    color: #d0d8cc;
+}
+
+.back {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.message {
+    text-align: center;
+    margin-top: 13px;
+    color: #baff39;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+    .container {
+        justify-content: center;
+        padding: 25px;
+    }
+
+    .left-content {
+        display: none;
+    }
+
+    .right-content {
+        max-width: 490px;
+    }
+}
+
+@media(max-width: 480px) {
+    .account-card {
+        padding: 25px 20px;
+    }
+
+    .account-card h2 {
+        font-size: 27px;
+    }
+
+    .brand h1 {
+        font-size: 27px;
+    }
+
+    .row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- GYM BACKGROUND -->
+
+<div class="background">
+    <img src="gym-ai.gif" alt="Gym fitness background">
+</div>
+
+<div class="overlay"></div>
+
+<div class="container">
+
+    <!-- LEFT CONTENT -->
+
+    <div class="left-content">
+        <h2>START YOUR FITNESS JOURNEY</h2>
+
+        <p>
+            Set your fitness goals, build healthy habits,
+            improve your strength and become a healthier version of yourself.
+        </p>
+    </div>
+
+    <!-- RIGHT CONTENT -->
+
+    <div class="right-content">
+
+        <div class="brand">
+
+            <div class="brand-icon">🏋️</div>
+
+            <div>
+                <h1>Healthy <span>Bite</span></h1>
+                <p>Gym & Muscle Growth</p>
+            </div>
+
+        </div>
+
+        <!-- CREATE ACCOUNT CARD -->
+
+        <div class="account-card">
+
+            <div class="card-icon">💪</div>
+
+            <h2>Create <span>Account</span></h2>
+
+            <p class="subtitle">
+                Join us and begin your fitness journey!
+            </p>
+
+            <form id="registerForm">
+
+                <div class="input-group">
+                    <label>Full Name</label>
+
+                    <input
+                        type="text"
+                        id="fullname"
+                        placeholder="Enter your full name"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label>Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+                <div class="row">
+
+                    <div class="input-group">
+                        <label>Age</label>
+
+                        <input
+                            type="number"
+                            id="age"
+                            placeholder="Your age"
+                            min="13"
+                            max="100"
+                            required
+                        >
+                    </div>
+
+                    <div class="input-group">
+                        <label>Gender</label>
+
+                        <select id="gender" required>
+                            <option value="">Select</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                            <option value="Prefer not to say">Prefer not to say</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+
+                    <div class="password-wrap">
+
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Create password"
+                            minlength="8"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="show-btn"
+                            onclick="togglePassword('password',this)"
+                        >
+                            Show
+                        </button>
+
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Confirm Password</label>
+
+                    <div class="password-wrap">
+
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            placeholder="Confirm your password"
+                            minlength="8"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="show-btn"
+                            onclick="togglePassword('confirmPassword',this)"
+                        >
+                            Show
+                        </button>
+
+                    </div>
+                </div>
+
+                <label class="terms">
+                    <input type="checkbox" id="terms" required>
+
+                    <span>
+                        I agree to the Terms & Conditions and
+                        Privacy Policy.
+                    </span>
+                </label>
+
+                <button type="submit" class="create-btn">
+                    CREATE ACCOUNT →
+                </button>
+
+                <p class="message" id="message"></p>
+
+            </form>
+
+            <div class="signin">
+                Already have an account?
+                <a href="gymlogin.html">Sign In</a>
+            </div>
+
+            <a href="gym.html" class="back">
+                ← Back to Gym & Muscle Growth
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+/* SHOW AND HIDE PASSWORD */
+
+function togglePassword(id, button) {
+
+    const field = document.getElementById(id);
+
+    if(field.type === "password") {
+
+        field.type = "text";
+        button.textContent = "Hide";
+
+    } else {
+
+        field.type = "password";
+        button.textContent = "Show";
+
+    }
+}
+
+/* CREATE ACCOUNT FORM VALIDATION */
+
+document.getElementById("registerForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("fullname").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const age = Number(document.getElementById("age").value);
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+    const message = document.getElementById("message");
+
+    message.style.color = "#ff8b8b";
+
+    if(name.length < 2) {
+
+        message.textContent = "Please enter your full name.";
+        return;
+
+    }
+
+    if(age < 13 || age > 100) {
+
+        message.textContent = "Please enter a valid age.";
+        return;
+
+    }
+
+    if(password.length < 8) {
+
+        message.textContent = "Password must contain at least 8 characters.";
+        return;
+
+    }
+
+    if(password !== confirmPassword) {
+
+        message.textContent = "Passwords do not match.";
+        return;
+
+    }
+
+    if(!document.getElementById("terms").checked) {
+
+        message.textContent = "Please accept the Terms & Conditions.";
+        return;
+
+    }
+
+    message.textContent =
+        "Registration form validated. Backend connection is required to create your account.";
+
+    message.style.color = "#baff39";
+
+});
+// <p class="create-link">
+//    Already have an account? 
+    // <a href="gymlogin.html">Sign In</a>
+// </p>
+
+</script>
+
+</body>
+</html>
